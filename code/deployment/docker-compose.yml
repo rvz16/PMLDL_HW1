@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: code/deployment/api/Dockerfile
+    container_name: cancer_api
+    ports:
+      - "8000:8000"
+    networks:
+      - mlops_net
+
+  app:
+    build:
+      context: ../..
+      dockerfile: code/deployment/app/Dockerfile
+    container_name: cancer_app
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+    depends_on:
+      - api
+    networks:
+      - mlops_net
+
+networks:
+  mlops_net:
+    driver: bridge
