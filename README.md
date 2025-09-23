@@ -1,4 +1,4 @@
-Solution of the PMLDL Assignment 1: Deployment (FastAPI + Streamlit + Docker)
+**Solution of the PMLDL Assignment 1: Deployment (FastAPI + Streamlit + Docker)**
 
  Deployment of a demo model (Breast Cancer) as an API on FastAPI and a web application on Streamlit. Containers are launched via Docker Compose.
 
