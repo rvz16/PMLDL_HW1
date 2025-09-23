@@ -1,3 +1,5 @@
+Solution of the PMLDL Assignment 1: Deployment (FastAPI + Streamlit + Docker)
+
  Deployment of a demo model (Breast Cancer) as an API on FastAPI and a web application on Streamlit. Containers are launched via Docker Compose.
 
 - `code/models/train_model.py` — training and saving the model to `models/model.joblib`
