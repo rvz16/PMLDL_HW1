@@ -1,4 +1,3 @@
-# code/models/train_model.py
 import os
 from pathlib import Path
 import joblib
@@ -26,9 +25,8 @@ def main():
         X, y, test_size=0.2, random_state=42, stratify=y
     )
 
-    # HistGradientBoostingClassifier works directly on raw numeric features
     pipeline = Pipeline([
-        ("scaler", StandardScaler()),  # scaling still helps sometimes
+        ("scaler", StandardScaler()),
         ("clf", HistGradientBoostingClassifier(max_depth=5, random_state=42))
     ])
 

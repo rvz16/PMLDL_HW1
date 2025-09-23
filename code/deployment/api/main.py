@@ -7,10 +7,8 @@ from pathlib import Path
 import numpy as np
 from contextlib import asynccontextmanager
 
-# In container, models are copied to /app/models
 MODEL_PATH = Path("/app/models/model.joblib")
 
-# Lifespan handler
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global model, feature_names
@@ -21,9 +19,8 @@ async def lifespan(app: FastAPI):
     feature_names = obj.get("feature_names", None)
     print(f"Model loaded with {len(feature_names) if feature_names else '?'} features.")
     yield
-    # no teardown required
 
-app = FastAPI(title="BreastCancer Model API", lifespan=lifespan)
+app = FastAPI(title="Breast Cancer Model API", lifespan=lifespan)
 
 class PredictRequest(BaseModel):
     data: List[float]
